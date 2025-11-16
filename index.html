@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS-Optimized Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ATS-Optimized Resume Builder</h1>
+            <p>Create a professional, ATS-friendly resume for Web Developer roles</p>
+        </header>
+
+        <div class="form-section">
+            <h2>Enter Your Details</h2>
+            <form id="resumeForm">
+                <!-- Personal Information -->
+                <div class="form-group">
+                    <h3>Personal Information</h3>
+                    <input type="text" id="fullName" placeholder="Full Name *" required>
+                    <input type="email" id="email" placeholder="Email Address *" required>
+                    <input type="tel" id="phone" placeholder="Phone Number *" required>
+                    <input type="text" id="location" placeholder="Location (City, State) *" required>
+                    <input type="url" id="linkedin" placeholder="LinkedIn Profile URL">
+                    <input type="url" id="github" placeholder="GitHub Profile URL">
+                    <input type="url" id="portfolio" placeholder="Portfolio Website URL">
+                </div>
+
+                <!-- Professional Summary -->
+                <div class="form-group">
+                    <h3>Professional Summary</h3>
+                    <textarea id="summary" rows="4" placeholder="Write a brief professional summary (3-4 lines) highlighting your expertise, experience, and career goals as a Web Developer"></textarea>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-group">
+                    <h3>Skills</h3>
+                    <textarea id="technicalSkills" rows="3" placeholder="Technical Skills (comma-separated): e.g., HTML, CSS, JavaScript, React, Node.js, MongoDB, Git, REST APIs"></textarea>
+                    <textarea id="softSkills" rows="2" placeholder="Soft Skills (comma-separated): e.g., Problem Solving, Team Collaboration, Communication, Time Management"></textarea>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-group">
+                    <h3>Professional Experience</h3>
+                    <div id="experienceContainer">
+                        <div class="experience-item">
+                            <input type="text" class="exp-title" placeholder="Job Title">
+                            <input type="text" class="exp-company" placeholder="Company Name">
+                            <input type="text" class="exp-duration" placeholder="Duration (e.g., Jan 2023 - Present)">
+                            <input type="text" class="exp-location" placeholder="Location">
+                            <textarea class="exp-description" rows="4" placeholder="Responsibilities and achievements (one per line, start with action verbs)"></textarea>
+                        </div>
+                    </div>
+                    <button type="button" class="add-btn" onclick="addExperience()">+ Add Another Experience</button>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-group">
+                    <h3>Projects</h3>
+                    <div id="projectsContainer">
+                        <div class="project-item">
+                            <input type="text" class="proj-name" placeholder="Project Name">
+                            <input type="text" class="proj-tech" placeholder="Technologies Used (comma-separated)">
+                            <input type="url" class="proj-link" placeholder="Project Link (GitHub/Live Demo)">
+                            <textarea class="proj-description" rows="3" placeholder="Project description and impact (use bullet points, start with action verbs)"></textarea>
+                        </div>
+                    </div>
+                    <button type="button" class="add-btn" onclick="addProject()">+ Add Another Project</button>
+                </div>
+
+                <!-- Education -->
+                <div class="form-group">
+                    <h3>Education</h3>
+                    <div id="educationContainer">
+                        <div class="education-item">
+                            <input type="text" class="edu-degree" placeholder="Degree (e.g., Bachelor of Science in Computer Science)">
+                            <input type="text" class="edu-university" placeholder="University/College Name">
+                            <input type="text" class="edu-year" placeholder="Graduation Year (e.g., 2024)">
+                            <input type="text" class="edu-gpa" placeholder="GPA (optional)">
+                        </div>
+                    </div>
+                    <button type="button" class="add-btn" onclick="addEducation()">+ Add Another Degree</button>
+                </div>
+
+                <!-- Certifications -->
+                <div class="form-group">
+                    <h3>Certifications</h3>
+                    <textarea id="certifications" rows="3" placeholder="List your certifications (one per line)&#10;e.g., AWS Certified Developer - Associate&#10;Google Professional Cloud Developer"></textarea>
+                </div>
+
+                <!-- Achievements -->
+                <div class="form-group">
+                    <h3>Achievements & Awards</h3>
+                    <textarea id="achievements" rows="3" placeholder="List your achievements, hackathons, awards (one per line)&#10;e.g., Winner of XYZ Hackathon 2024&#10;Published research paper on Machine Learning"></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="preview-btn" onclick="generatePreview()">Preview Resume</button>
+                    <button type="button" class="download-btn" onclick="downloadPDF()">Download PDF</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="preview-section" id="previewSection" style="display: none;">
+            <h2>Resume Preview</h2>
+            <div id="resumePreview" class="resume-content"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
